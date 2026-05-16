@@ -1,0 +1,11 @@
+# Exclure les fichiers de configuration VS Code locaux
+.vscode/
+
+# Exclure les logs ou captures locales si tu en as dans le dossier
+*.log
+*.png
+*.jpg
+
+# Fichiers système
+.DS_Store
+Thumbs.db

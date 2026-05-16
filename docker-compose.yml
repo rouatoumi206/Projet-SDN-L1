@@ -1,0 +1,37 @@
+services:
+  ryu:
+    image: osrg/ryu
+    container_name: ryu-controller
+    command: ryu-manager ryu.app.simple_switch_13 ryu.app.ofctl_rest
+    networks:
+      sdn-net:
+        ipv4_address: 172.33.0.2
+    ports:
+      - "6653:6653"
+      - "8888:8081"
+
+  node1:
+    build:
+      context: .
+      dockerfile: Dockerfile.node
+    container_name: sdn-node1
+    privileged: true
+    networks:
+      sdn-net:
+        ipv4_address: 172.33.0.10
+
+  node2:
+    build:
+      context: .
+      dockerfile: Dockerfile.node
+    container_name: sdn-node2
+    privileged: true
+    networks:
+      sdn-net:
+        ipv4_address: 172.33.0.11
+
+networks:
+  sdn-net:
+    ipam:
+      config:
+        - subnet: 172.33.0.0/24
